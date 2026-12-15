@@ -1,0 +1,30 @@
+FUNCTION MatchAt(text, pattern, i, j)
+    IF j == length(pattern) THEN
+        RETURN true
+    END IF
+
+    IF text[i + j] != pattern[j] THEN
+        RETURN false
+    END IF
+
+    RETURN MatchAt(text, pattern, i, j + 1)
+END FUNCTION
+
+FUNCTION NaiveSearchRecursive(text, pattern, i = 0)
+    n ← length(text)
+    m ← length(pattern)
+
+    IF m == 0 THEN
+        RETURN true
+    END IF
+
+    IF i > (n - m) THEN
+        RETURN false
+    END IF
+
+    IF MatchAt(text, pattern, i, 0) == true THEN
+        RETURN true
+    END IF
+
+    RETURN NaiveSearchRecursive(text, pattern, i + 1)
+END FUNCTION

@@ -1,0 +1,25 @@
+FUNCTION NaiveSearchIterative(text, pattern)
+    n ← length(text)
+    m ← length(pattern)
+
+    IF m == 0 THEN
+        RETURN true
+    END IF
+
+    IF m > n THEN
+        RETURN false
+    END IF
+
+    FOR i ← 0 TO (n - m) DO
+        j ← 0
+        WHILE j < m AND text[i + j] == pattern[j] DO
+            j ← j + 1
+        END WHILE
+
+        IF j == m THEN
+            RETURN true
+        END IF
+    END FOR
+
+    RETURN false
+END FUNCTION
